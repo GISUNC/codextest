@@ -3,9 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello</title>
+    <title>Leaflet Map Example</title>
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        crossorigin=""
+    />
+    <style>
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        #map {
+            height: 100vh;
+            width: 100vw;
+        }
+    </style>
 </head>
 <body>
-    <div>Hello World!</div>
+    <div id="map" role="region" aria-label="Map showing the Statue of Liberty"></div>
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        crossorigin=""
+    ></script>
+    <script>
+        const map = L.map('map').setView([40.689249, -74.0445], 15);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        L.marker([40.689249, -74.0445])
+            .addTo(map)
+            .bindPopup('<strong>Statue of Liberty</strong><br>Liberty Island, New York City');
+    </script>
 </body>
 </html>
