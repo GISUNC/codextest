@@ -22,23 +22,69 @@
     </style>
 </head>
 <body>
-    <div id="map" role="region" aria-label="Map showing the Statue of Liberty"></div>
+    <div id="map" role="region" aria-label="Map showing notable New York City landmarks and museums"></div>
 
     <script
         src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         crossorigin=""
     ></script>
     <script>
-        const map = L.map('map').setView([40.689249, -74.0445], 15);
+        const map = L.map('map').setView([40.758, -73.9855], 12);
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
 
-        L.marker([40.689249, -74.0445])
+        const museums = [
+            {
+                name: 'The Metropolitan Museum of Art',
+                coords: [40.779437, -73.963244],
+                address: '1000 5th Ave, New York, NY',
+                url: 'https://www.metmuseum.org/'
+            },
+            {
+                name: 'The Museum of Modern Art (MoMA)',
+                coords: [40.761433, -73.977622],
+                address: '11 W 53rd St, New York, NY',
+                url: 'https://www.moma.org/'
+            },
+            {
+                name: 'American Museum of Natural History',
+                coords: [40.781324, -73.973988],
+                address: '200 Central Park West, New York, NY',
+                url: 'https://www.amnh.org/'
+            },
+            {
+                name: 'Solomon R. Guggenheim Museum',
+                coords: [40.783014, -73.959029],
+                address: '1071 5th Ave, New York, NY',
+                url: 'https://www.guggenheim.org/'
+            },
+            {
+                name: 'Whitney Museum of American Art',
+                coords: [40.739587, -74.008863],
+                address: '99 Gansevoort St, New York, NY',
+                url: 'https://whitney.org/'
+            }
+        ];
+
+        const statueOfLibertyCoords = [40.689249, -74.0445];
+
+        L.marker(statueOfLibertyCoords)
             .addTo(map)
             .bindPopup('<strong>Statue of Liberty</strong><br>Liberty Island, New York City');
+
+        museums.forEach((museum) => {
+            L.marker(museum.coords)
+                .addTo(map)
+                .bindPopup(
+                    `<strong>${museum.name}</strong><br>${museum.address}<br><a href="${museum.url}" target="_blank" rel="noopener">Visit website</a>`
+                );
+        });
+
+        const allCoords = museums.map((museum) => museum.coords).concat([statueOfLibertyCoords]);
+        map.fitBounds(allCoords, { padding: [50, 50] });
     </script>
 </body>
 </html>
